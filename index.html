@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Knowledge Tree</title>
+<meta name="description" content="An interactive tree for learning software testing from first principles, growing into Cybersecurity and AI.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M14 30h4V16h-4z' fill='%236b4a33'/><circle cx='16' cy='11' r='10' fill='%232c7a4b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>QA Knowledge Tree</h1>
+  <div class="grow" aria-live="polite"><span id="count"></span><div class="bar"><i id="fill"></i></div></div>
+  <nav class="tools" aria-label="Page tools">
+    <div class="seg" role="group" aria-label="View">
+      <button id="vTree" type="button">Tree</button><button id="vList" type="button">List</button>
+    </div>
+    <button id="next" class="primary" type="button">Next to learn</button>
+    <button id="report" type="button">My report</button>
+  </nav>
+</header>
+<main>
+  <section id="map" aria-label="Knowledge tree">
+    <div id="tree"></div>
+    <div id="list" hidden></div>
+  </section>
+  <aside id="panel" tabindex="-1" aria-label="Lesson"></aside>
+</main>
+<dialog id="dlg" aria-labelledby="dlgT">
+  <h2 id="dlgT">My report</h2>
+  <p>Your progress is saved only in this browser. Copy this report and send it to your lead, who can discuss your answers with you.</p>
+  <label for="who">Your name</label><input id="who" autocomplete="name">
+  <label for="rep">Report</label><textarea id="rep" readonly rows="12"></textarea>
+  <div class="row"><button id="copy" class="primary" type="button">Copy report</button><button id="closeDlg" type="button">Close</button>
+  <button id="reset" class="quiet" type="button">Clear my progress</button></div>
+  <p id="dlgMsg" role="status"></p>
+</dialog>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
